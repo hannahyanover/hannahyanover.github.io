@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎹 Hannah's Keyboard Synth 🎹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------------------- Global Styles ---------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    color: #ff6600;
+    margin-top: 30px;
+    font-size: 3rem;
+    text-shadow: 2px 2px 5px #aaa;
+}
+
+/* ---------------------- Keyboard ---------------------- */
+.keyboard {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.key {
+    width: 60px;
+    height: 200px;
+    margin: 2px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: transform 0.1s, background 0.1s;
+}
+
+.key.black {
+    width: 40px;
+    height: 120px;
+    background: #333;
+    color: #fff;
+    margin-left: -20px;
+    margin-right: -20px;
+    z-index: 1;
+}
+
+.key.active {
+    transform: translateY(5px);
+    background-color: #ffcc00 !important;
+}
+
+/* ---------------------- Controls ---------------------- */
+.controls {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+
+.controls label {
+    margin: 0 10px;
+}
+
+/* ---------------------- Cat GIFs ---------------------- */
+#cat-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cat {
+    position: absolute;
+    width: 150px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.6) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="cat-container"></div>
+
+<h1>🎹 Hannah's Cat Keyboard 🎹</h1>
+
+<!-- Virtual Keyboard -->
+<div class="keyboard">
+    <div class="key" data-key="90">Z</div>
+    <div class="key black" data-key="83">S</div>
+    <div class="key" data-key="88">X</div>
+    <div class="key black" data-key="68">D</div>
+    <div class="key" data-key="67">C</div>
+    <div class="key" data-key="86">V</div>
+    <div class="key black" data-key="71">G</div>
+    <div class="key" data-key="66">B</div>
+    <div class="key black" data-key="72">H</div>
+    <div class="key" data-key="78">N</div>
+    <div class="key black" data-key="74">J</div>
+    <div class="key" data-key="77">M</div>
+
+    <div class="key" data-key="81">Q</div>
+  <div class="key black" data-key="50">2</div>
+  <div class="key" data-key="87">W</div>
+  <div class="key black" data-key="51">3</div>
+  <div class="key" data-key="69">E</div>
+  <div class="key" data-key="82">R</div>
+  <div class="key black" data-key="53">5</div>
+  <div class="key" data-key="84">T</div>
+  <div class="key black" data-key="54">6</div>
+  <div class="key" data-key="89">Y</div>
+  <div class="key black" data-key="55">7</div>
+  <div class="key" data-key="85">U</div>
+</div>
+
+<div class="controls">
+  <label for="waveform">Waveform:
+    <select id="waveform">
+      <option value="sine">Sine</option>
+      <option value="sawtooth">Sawtooth</option>
+    </select>
+  </label>
+</div>
+
+
+
+  <script src="main.js"></script>
+
+</body>
+</html>
