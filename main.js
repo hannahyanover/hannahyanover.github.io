@@ -131,6 +131,10 @@ document.addEventListener("DOMContentLoaded", function(event) {
             const { osc, gainNode } = activeNotes[key];
             gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
             gainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, RELEASE_TIME / 3);
+            gainNode.gain.linearRampToValueAtTime(
+                0,
+                audioCtx.currentTime + RELEASE_TIME
+            );
             osc.stop(audioCtx.currentTime + RELEASE_TIME);
             delete activeNotes[key];
             rebalanceGains();
@@ -147,7 +151,11 @@ document.addEventListener("DOMContentLoaded", function(event) {
         osc.type = waveform;
 
         // ADSR envelope
-        gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime); // never start at 0
+        gainNode.gain.setValueAtTime(0, audioCtx.currentTime); 
+        gainNode.gain.linearRampToValueAtTime(
+            0.0001,
+            audioCtx.currentTime + 0.005
+        );
         gainNode.gain.exponentialRampToValueAtTime(1.0,  audioCtx.currentTime + ATTACK_TIME); // Attack
         gainNode.gain.exponentialRampToValueAtTime(
             SUSTAIN_LEVEL,
